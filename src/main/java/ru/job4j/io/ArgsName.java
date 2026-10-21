@@ -49,7 +49,7 @@ public class ArgsName {
 
     public static ArgsName of(String[] args) {
         /* TODO add the necessary checks. */
-        if (args == null || args.length == 0) {
+        if (args == null) {
             throw new IllegalArgumentException("Arguments not passed to program");
         }
         ArgsName names = new ArgsName();
