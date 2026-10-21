@@ -9,14 +9,16 @@ public class Analysis {
             String start = null;
             String line;
             while ((line = reader.readLine()) != null) {
-                String[] data = line.split(" ");
-                String status = data[0];
-                String time = data[1];
-                if (start == null && ("400".equals(status) || "500".equals(status))) {
-                    start = time;
-                } else if (start != null && ("200".equals(status) || "300".equals(status))) {
-                    writer.println(start + ";" + time + ";");
-                    start = null;
+                if (!line.isEmpty()) {
+                    String[] data = line.split(" ");
+                    String status = data[0];
+                    String time = (data.length > 1) ? data[1] : null;
+                    if (start == null && ("400".equals(status) || "500".equals(status))) {
+                        start = time;
+                    } else if (start != null && ("200".equals(status) || "300".equals(status))) {
+                        writer.println(start + ";" + time + ";");
+                        start = null;
+                    }
                 }
             }
         } catch (IOException e) {
