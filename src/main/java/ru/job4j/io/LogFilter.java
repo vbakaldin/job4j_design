@@ -21,7 +21,7 @@ public class LogFilter {
             result = Files.readAllLines(Path.of(file)).stream()
                     .filter(line -> {
                         String[] values = line.split(" ");
-                        return "404".equals(values[values.length - 2]);
+                        return (values.length > 2) ? "404".equals(values[values.length - 2]) : false;
                     })
                     .toList();
         } catch (IOException e) {
