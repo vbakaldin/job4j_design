@@ -1,0 +1,43 @@
+class RegisteredDocument {
+    protected int number;
+
+    public RegisteredDocument(int number) {
+        validate(number);
+        this.number = number;
+    }
+
+    private void validate(int number) {
+        if (number <= 0) {
+            throw new IllegalArgumentException("Неверный номер документа");
+        }
+    }
+
+    public void setNumber(int number) {
+        validate(number);
+        this.number = number;
+    }
+
+    public int getNumber() {
+        return number;
+    }
+}
+
+class IncomingDocument extends RegisteredDocument {
+    public IncomingDocument(int number) {
+        super(number);
+    }
+
+    @Override
+    public void setNumber(int number) {
+        this.number = number;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        RegisteredDocument document = new IncomingDocument(100);
+        // можем установить отрицательный номер документа, потому что забыли проверку
+        document.setNumber(-5);
+        System.out.println(document.getNumber());
+    }
+}

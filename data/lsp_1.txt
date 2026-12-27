@@ -1,0 +1,26 @@
+class Document {
+    public void upload(int size) {
+        if (size <= 0 || size > 100) {
+            throw new IllegalArgumentException("Не верный размер файла");
+        }
+        System.out.println("Document uploaded");
+    }
+}
+
+class Contract extends Document {
+    @Override
+    public void upload(int size) {
+        if (size > 5) {
+            throw new IllegalArgumentException("Размер файла > 5");
+        }
+        super.upload(size);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        // не можем создать договор размером больше 5, хотя можем создать документы в целом
+        Document document = new Contract();
+        document.upload(1);
+    }
+}
