@@ -1,0 +1,22 @@
+public interface Document {
+    void create();
+    void edit();
+    void sign();
+}
+
+public class Draft implements Document {
+    @Override
+    public void create() {
+        System.out.println("Создание черновика");
+    }
+
+    @Override
+    public void edit() {
+        System.out.println("Редактирование черновика");
+    }
+
+    @Override
+    public void sign() {
+        throw new UnsupportedOperationException();
+    }
+}

@@ -1,0 +1,22 @@
+public interface Transport {
+    void drive();
+    void fly();
+    void swim();
+}
+
+public class Car implements Transport {
+    @Override
+    public void drive() {
+        System.out.println("Автомобиль едет");
+    }
+
+    @Override
+    public void fly() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void swim() {
+        throw new UnsupportedOperationException();
+    }
+}

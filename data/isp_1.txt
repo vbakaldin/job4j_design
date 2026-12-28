@@ -1,0 +1,22 @@
+public interface Worker {
+    void work();
+    void eat();
+    void sleep();
+}
+
+public class Robot implements Worker {
+    @Override
+    public void work() {
+        System.out.println("Робот работает");
+    }
+
+    @Override
+    public void eat() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void sleep() {
+        throw new UnsupportedOperationException();
+    }
+}
