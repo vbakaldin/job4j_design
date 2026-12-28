@@ -1,0 +1,42 @@
+    static class Lamp {
+        void turnOn() {
+            System.out.println("Лампа включена");
+        }
+    }
+
+    static class Switch {
+        // выключатель зависит от лампы вместо интерфейса устройства
+        public Lamp lamp = new Lamp();
+
+        void press() {
+            lamp.turnOn();
+        }
+    }
+
+    static class EmailSender {
+        void send(String message) {
+            System.out.println("Письмо: " + message);
+        }
+    }
+
+    static class Reminder {
+        // напоминание зависит от EmailSender вместо общего интерфейса отправки
+        void remind(EmailSender sender) {
+            sender.send("Пора идти");
+        }
+    }
+
+    static class CardPayment {
+        void pay() {
+            System.out.println("Оплачено картой");
+        }
+    }
+
+    static class Shop {
+        // магазин зависит от оплаты картой вместо общего интерфейса оплаты
+        private final CardPayment payment = new CardPayment();
+
+        void sell() {
+            payment.pay();
+        }
+    }
