@@ -21,4 +21,11 @@ public abstract class AbstractStore implements Store {
     public List<Food> getFoods() {
         return List.copyOf(foods);
     }
+
+    @Override
+    public List<Food> extractAll() {
+        List<Food> result = getFoods();
+        foods.clear();
+        return result;
+    }
 }

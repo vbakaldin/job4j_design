@@ -1,6 +1,7 @@
 package ru.job4j.food;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ControlQuality {
@@ -18,5 +19,16 @@ public class ControlQuality {
             }
         }
         return false;
+    }
+
+    public void resort() {
+        LocalDate today = LocalDate.now();
+        List<Food> foods = new ArrayList<>();
+        for (Store store : stores) {
+            foods.addAll(store.extractAll());
+        }
+        for (Food food : foods) {
+            distribute(food, today);
+        }
     }
 }

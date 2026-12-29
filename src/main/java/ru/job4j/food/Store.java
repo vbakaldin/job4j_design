@@ -6,4 +6,6 @@ public interface Store {
     boolean add(Food food, double usedPercent);
 
     List<Food> getFoods();
+
+    List<Food> extractAll();
 }
